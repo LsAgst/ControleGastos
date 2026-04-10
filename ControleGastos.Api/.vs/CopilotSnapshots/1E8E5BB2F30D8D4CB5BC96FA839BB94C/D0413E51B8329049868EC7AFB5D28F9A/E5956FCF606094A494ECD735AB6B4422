@@ -1,0 +1,36 @@
+﻿using Microsoft.EntityFrameworkCore;
+using ControleGastos.Api.Entities;
+
+namespace ControleGastos.Api.Data
+{
+    // Classe responsável por fazer a comunicação com o banco de dados
+    public class AppDbContext : DbContext
+    {
+        // Construtor que recebe as configurações do banco
+        public AppDbContext(DbContextOptions<AppDbContext> options)
+            : base(options)
+        {
+        }
+
+        // Tabelas do banco
+        public DbSet<Pessoa> Pessoas { get; set; }
+        public DbSet<Categoria> Categorias { get; set; }
+        public DbSet<Transacao> Transacoes { get; set; }
+
+        // Configurações extras (regras de relacionamento)
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            // Quando deletar uma pessoa, deletar todas as transações dela
+            modelBuilder.Entity<Pessoa>()
+                .HasMany(p => p.Transacoes)
+                .WithOne(t => t.Pessoa)
+                .HasForeignKey(t => t.PessoaId)
+                .OnDelete(DeleteBehavior.Cascade);
+            modelBuilder.Entity<Transacao>()
+            .Property(t => t.Valor)
+            .HasPrecision(10, 2); // 10 dígitos no total, 2 casas decimais
+
+            base.OnModelCreating(modelBuilder);
+        }
+    }
+}

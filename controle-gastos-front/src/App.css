@@ -1,0 +1,33 @@
+.app-shell {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card {
+  border: 1px solid #d4d4d8;
+  border-radius: 12px;
+  padding: 16px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.card h2,
+.card h3 {
+  margin-top: 0;
+}
+
+input,
+select,
+button {
+  margin-right: 8px;
+  margin-bottom: 8px;
+  padding: 8px 10px;
+}
+
+ul {
+  padding-left: 20px;
+}

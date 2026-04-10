@@ -1,0 +1,217 @@
+﻿# ControleGastos.Api
+
+API REST para controle de gastos pessoais, desenvolvida com ASP.NET Core 8 e Entity Framework Core.
+
+## 📋 Pré-requisitos
+
+Antes de começar, certifique-se de ter instalado em sua máquina:
+
+- [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
+- [SQL Server LocalDB](https://learn.microsoft.com/sql/database-engine/configure-windows/sql-server-express-localdb) (geralmente já vem com o Visual Studio)
+- [Visual Studio 2022](https://visualstudio.microsoft.com/) ou [Visual Studio Code](https://code.visualstudio.com/)
+
+## 🚀 Como executar o projeto
+
+### 1. Clone o repositório ou baixe o projeto
+
+```bash
+git clone <url-do-repositorio>
+cd ControleGastos.Api
+```
+
+### 2. Restaure as dependências
+
+Abra o terminal na pasta do projeto e execute:
+
+```bash
+dotnet restore
+```
+
+### 3. Configure o banco de dados
+
+O projeto está configurado para usar SQL Server LocalDB. A connection string padrão está em `appsettings.json`:
+
+```json
+"ConnectionStrings": {
+  "DefaultConnection": "Server=(localdb)\\MSSQLLocalDB;Database=ControleGastosDb;Trusted_Connection=True;"
+}
+```
+
+**Se necessário**, você pode alterar a connection string para apontar para outro servidor SQL Server.
+
+### 4. Execute as migrações do banco de dados
+
+Para criar o banco de dados e popular com dados de teste, execute:
+
+```bash
+dotnet ef database update
+```
+
+Este comando criará:
+- O banco de dados `ControleGastosDb`
+- As tabelas: `Pessoas`, `Categorias` e `Transacoes`
+- Dados iniciais para testes
+
+### 5. Execute a aplicação
+
+```bash
+dotnet run
+```
+
+Ou pressione `F5` no Visual Studio.
+
+A aplicação estará disponível em:
+- HTTPS: `https://localhost:7XXX` (a porta exata será exibida no console)
+- HTTP: `http://localhost:5XXX`
+
+### 6. Acesse a documentação Swagger
+
+Após executar a aplicação, abra seu navegador e acesse:
+
+```
+https://localhost:7XXX/swagger
+```
+
+O Swagger fornece uma interface interativa para testar todos os endpoints da API.
+
+## 📦 Estrutura do Projeto
+
+```
+ControleGastos.Api/
+├── Controllers/          # Controladores da API
+│   ├── CategoriaController.cs
+│   ├── PessoaController.cs
+│   ├── TransacaoController.cs
+│   └── RelatorioController.cs
+├── Data/                 # Contexto do banco de dados
+│   └── AppDbContext.cs
+├── Entities/             # Entidades do domínio
+│   ├── Categoria.cs
+│   ├── Pessoa.cs
+│   └── Transacao.cs
+├── Migrations/           # Migrações do Entity Framework
+├── appsettings.json      # Configurações da aplicação
+└── Program.cs            # Ponto de entrada da aplicação
+```
+
+## 🔌 Endpoints da API
+
+### Categorias
+- `GET /api/categoria` - Lista todas as categorias
+- `GET /api/categoria/{id}` - Obtém uma categoria específica
+- `POST /api/categoria` - Cria uma nova categoria
+- `PUT /api/categoria/{id}` - Atualiza uma categoria
+- `DELETE /api/categoria/{id}` - Remove uma categoria
+
+### Pessoas
+- `GET /api/pessoa` - Lista todas as pessoas
+- `GET /api/pessoa/{id}` - Obtém uma pessoa específica
+- `POST /api/pessoa` - Cria uma nova pessoa
+- `PUT /api/pessoa/{id}` - Atualiza uma pessoa
+- `DELETE /api/pessoa/{id}` - Remove uma pessoa
+
+### Transações
+- `GET /api/transacao` - Lista todas as transações
+- `GET /api/transacao/{id}` - Obtém uma transação específica
+- `POST /api/transacao` - Cria uma nova transação
+- `PUT /api/transacao/{id}` - Atualiza uma transação
+- `DELETE /api/transacao/{id}` - Remove uma transação
+
+### Relatórios
+- `GET /api/relatorio/resumo` - Resumo geral de receitas e despesas
+- `GET /api/relatorio/por-categoria` - Gastos agrupados por categoria
+- `GET /api/relatorio/por-pessoa` - Gastos agrupados por pessoa
+
+## 🎯 Exemplos de Uso
+
+### Criar uma Transação (Despesa)
+
+```json
+POST /api/transacao
+{
+  "descricao": "Compra no supermercado",
+  "valor": 150.50,
+  "tipo": 0,
+  "categoriaId": 1,
+  "pessoaId": 1
+}
+```
+
+### Criar uma Transação (Receita)
+
+```json
+POST /api/transacao
+{
+  "descricao": "Salário",
+  "valor": 3000.00,
+  "tipo": 1,
+  "categoriaId": 2,
+  "pessoaId": 1
+}
+```
+
+**Tipos de Transação:**
+- `0` = Despesa (saída de dinheiro)
+- `1` = Receita (entrada de dinheiro)
+
+## 🛠️ Tecnologias Utilizadas
+
+- **ASP.NET Core 8** - Framework web
+- **Entity Framework Core 8** - ORM para acesso a dados
+- **SQL Server LocalDB** - Banco de dados
+- **Swagger** - Documentação interativa da API
+
+## 🔧 Comandos Úteis
+
+### Resetar o banco de dados
+
+```bash
+dotnet ef database drop
+dotnet ef database update
+```
+
+### Criar uma nova migração
+
+```bash
+dotnet ef migrations add NomeDaMigracao
+```
+
+### Atualizar o banco para uma migração específica
+
+```bash
+dotnet ef database update NomeDaMigracao
+```
+
+## ❓ Problemas Comuns
+
+### Erro ao conectar no banco de dados
+
+**Problema:** `Cannot open database "ControleGastosDb"`
+
+**Solução:** Certifique-se de que o SQL Server LocalDB está instalado e execute:
+```bash
+sqllocaldb start MSSQLLocalDB
+```
+
+### Erro de migração
+
+**Problema:** `No migrations were applied`
+
+**Solução:** Execute o comando de migração novamente:
+```bash
+dotnet ef database update
+```
+
+### Porta em uso
+
+**Problema:** `Address already in use`
+
+**Solução:** Altere a porta em `Properties/launchSettings.json` ou finalize o processo que está usando a porta.
+
+## 📝 Licença
+
+Este projeto é de código aberto e está disponível para uso educacional.
+
+---
+
+Desenvolvido com ❤️ usando .NET 8

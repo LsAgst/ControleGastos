@@ -1,0 +1,64 @@
+﻿# Controle de Gastos API
+
+Uma API simples pra controlar seus gastos pessoais. Feita com .NET 8 e SQL Server.
+
+## O que você precisa ter instalado
+
+- .NET 8 SDK
+- Visual Studio (já vem com o SQL Server LocalDB)
+
+## Como rodar pela primeira vez
+
+Abra o terminal na pasta do projeto e vai digitando esses comandos:
+
+```bash
+# Atualiza o banco de dados e cria uns dados de exemplo pra testar
+dotnet ef database update
+
+# Roda a aplicação
+dotnet run
+```
+
+Pronto! A API vai subir e você pode acessar o Swagger em: `https://localhost:XXXX/swagger`
+
+O Swagger é tipo uma interface onde você consegue testar todos os endpoints da API sem precisar do Postman.
+
+## O que a API faz
+
+Basicamente você consegue:
+
+- Cadastrar pessoas
+- Criar categorias (alimentação, transporte, lazer, etc)
+- Registrar transações (despesas e receitas)
+- Ver relatórios do que você gastou
+
+## Exemplo rápido
+
+Pra criar uma despesa, é só fazer um POST em `/api/transacao`:
+
+```json
+{
+  "descricao": "Pizza",
+  "valor": 50.00,
+  "tipo": 0,
+  "categoriaId": 1,
+  "pessoaId": 1
+}
+```
+
+O `tipo` pode ser:
+- `0` = Despesa (gastou)
+- `1` = Receita (ganhou)
+
+## Deu erro?
+
+Se der problema de banco de dados, tenta rodar isso:
+
+```bash
+sqllocaldb start MSSQLLocalDB
+dotnet ef database update
+```
+
+---
+
+Qualquer dúvida é só perguntar!
